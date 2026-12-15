@@ -15,12 +15,17 @@ async function getData(subject: string, year: number) {
 
   const { data: chapters } = await supabase
     .from("chapters")
-    .select("id, title, documents(id, title, type, is_premium)")
+    .select("id, title, documents(id, title, type, is_premium, file_path)")
     .eq("subject_code", subject)
     .eq("year", year)
     .order("position");
 
   return { name: subj?.name ?? subject, chapters: chapters ?? [] };
+}
+
+// builds the web address of a PDF from its name in the bucket
+function pdfUrl(path: string) {
+  return supabase.storage.from("documents").getPublicUrl(path).data.publicUrl;
 }
 
 type Params = Promise<{ section: string; year: string; subject: string }>;
@@ -61,7 +66,10 @@ async function SubjectContent({ params }: { params: Params }) {
               <ul className="ml-6 text-sm">
                 {ch.documents.map((d: any) => (
                   <li key={d.id}>
-                    [{d.type}] {d.title} {d.is_premium && "🔒"}
+                    <a href={pdfUrl(d.file_path)} target="_blank" className="text-blue-600 underline">
+                      [{d.type}] {d.title}
+                    </a>{" "}
+                    {d.is_premium && "🔒"}
                   </li>
                 ))}
               </ul>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import NextLink from "next/link";
 import { supabase } from "@/lib/supabase";
 
@@ -16,16 +17,26 @@ async function getSubjects(code: string) {
   return data ?? [];
 }
 
-export default async function SectionPage({
-  params,
-}: {
-  params: Promise<{ section: string }>;
-}) {
+type Params = Promise<{ section: string }>;
+
+// 1) the page: not async, renders instantly
+export default function SectionPage({ params }: { params: Params }) {
+  return (
+    <main className="p-10">
+      <Suspense fallback={<p className="text-gray-400">Chargement…</p>}>
+        <SectionContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+// 2) the content: waits for params + database
+async function SectionContent({ params }: { params: Params }) {
   const { section } = await params;
   const rows = await getSubjects(section.toUpperCase());
 
   return (
-    <main className="p-10">
+    <>
       <NextLink href="/" className="text-sm underline">← Accueil</NextLink>
       <h1 className="text-3xl font-bold mt-2">{section.toUpperCase()}</h1>
 
@@ -43,6 +54,6 @@ export default async function SectionPage({
           </ul>
         </div>
       ))}
-    </main>
+    </>
   );
 }
