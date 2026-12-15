@@ -1,5 +1,7 @@
+// File: app/[section]/[year]/[subject]/page.tsx
 import { Suspense } from "react";
 import NextLink from "next/link";
+import { cacheTag } from "next/cache";
 import { supabase } from "@/lib/supabase";
 
 // all combinations of year + subject (under each section)
@@ -10,6 +12,8 @@ export async function generateStaticParams() {
 
 async function getData(subject: string, year: number) {
   "use cache";
+  cacheTag("documents"); // refreshed when the admin adds a document
+
   const { data: subj } = await supabase
     .from("subjects").select("name").eq("code", subject).single();
 
