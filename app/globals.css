@@ -1,23 +1,109 @@
 @import "tailwindcss";
 
-/* our brand colors and fonts */
-:root {
-  --color-brand: #1240e0;       /* cobalt blue */
+@theme inline {
+  --color-brand: #1240e0;
   --color-brand-dark: #0b2a9c;
-  --color-accent: #ff6f59;      /* coral: premium, highlights */
-  --color-soft: #eef2ff;        /* very light blue backgrounds */
-  --color-ink: #0b0f1e;         /* text */
+  --color-accent: #ff6f59;
+  --color-soft: #eef2ff;
+  --color-ink: #0b0f1e;
   --font-sans: var(--font-inter);
   --font-title: var(--font-space-grotesk);
 }
 
-.bg-brand { background-color: var(--color-brand); }
-.text-brand { color: var(--color-brand); }
-.bg-accent { background-color: var(--color-accent); }
-.bg-soft { background-color: var(--color-soft); }
-.font-title { font-family: var(--font-title); }
+html { scroll-behavior: smooth; }
+body { background: #ffffff; color: #0b0f1e; }
 
-body {
+/* ---------- Effects for the "wow" design ---------- */
+
+/* Text with a blue → orange gradient */
+.gradient-text {
+  background: linear-gradient(90deg, #1240e0 0%, #8b5cf6 50%, #ff6f59 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin grid lines in the background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(18,64,224,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,64,224,0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Frosted glass card */
+.glass {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 10px 40px -15px rgba(18,64,224,0.25);
+  backdrop-filter: blur(14px);
+}
+
+/* Big blurry colored circles that move slowly */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: blob 14s ease-in-out infinite;
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -60px) scale(1.1); }
+  66% { transform: translate(-30px, 30px) scale(0.95); }
+}
+
+/* Math symbols floating up and down */
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(6deg); }
+}
+
+/* Endless horizontal scrolling band */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Elements appear by sliding up */
+.rise {
+  animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card with a glowing gradient border on hover */
+.glow-card {
+  position: relative;
+  border-radius: 1.5rem;
   background: #ffffff;
-  color: var(--color-ink);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #1240e0, #c084fc, #ff6f59);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.glow-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -20px rgba(18,64,224,.45); }
+.glow-card:hover::before { opacity: 1; }
+
+/* Respect users who don't want animations */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .float, .marquee, .rise { animation: none; }
 }
