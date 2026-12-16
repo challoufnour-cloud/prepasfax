@@ -1,14 +1,15 @@
-import { connection } from "next/server";
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createServerSupabase } from "@/lib/supabase-server";
 
 export default async function Header() {
-  await connection(); // computed for each visitor, never prerendered
+  await connection();
   const supabase = await createServerSupabase();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  // runs on the server when the logout button is clicked
   async function logout() {
     "use server";
     const supabase = await createServerSupabase();
@@ -17,19 +18,48 @@ export default async function Header() {
   }
 
   return (
-    <header className="flex justify-between items-center px-10 py-4 border-b">
-      <NextLink href="/" className="font-bold">Prépa Sfax</NextLink>
-      {user ? (
-        <form action={logout} className="flex gap-3 items-center">
-          <span className="text-sm text-gray-600">{user.email}</span>
-          <button className="text-sm underline">Déconnexion</button>
-        </form>
-      ) : (
-        <div className="flex gap-4 text-sm">
-          <NextLink href="/login" className="underline">Se connecter</NextLink>
-          <NextLink href="/signup" className="bg-blue-600 text-white rounded px-3 py-1">S'inscrire</NextLink>
-        </div>
-      )}
+    <header className="sticky top-0 z-10 border-b border-gray-100 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        {/* Logo */}
+        <NextLink href="/" className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-title text-lg font-bold text-white">
+            P
+          </span>
+          <span className="font-title text-lg font-bold">
+            Prépa <span className="text-brand">Sfax</span>
+          </span>
+        </NextLink>
+
+        {/* Right side */}
+        {user ? (
+          <div className="flex items-center gap-4 text-sm">
+            <span className="hidden text-gray-600 sm:inline">{user.email}</span>
+            <form action={logout}>
+              <button
+                type="submit"
+                className="rounded-full border border-gray-300 px-4 py-2 font-semibold hover:border-brand hover:text-brand"
+              >
+                Déconnexion
+              </button>
+            </form>
+          </div>
+        ) : (
+          <div className="flex items-center gap-3 text-sm">
+            <NextLink
+              href="/login"
+              className="px-3 py-2 font-semibold hover:text-brand"
+            >
+              Se connecter
+            </NextLink>
+            <NextLink
+              href="/signup"
+              className="rounded-full bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark"
+            >
+              S&apos;inscrire
+            </NextLink>
+          </div>
+        )}
+      </div>
     </header>
   );
 }
