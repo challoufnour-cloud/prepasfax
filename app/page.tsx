@@ -16,7 +16,7 @@ const subjectsBand = [
 // Formulas that float in the background of the hero
 const formulas = [
   { text: "∫₀^∞ e⁻ˣ dx = 1", pos: "left-[6%] top-[22%]", delay: "0s" },
-  { text: "e^{iπ} + 1 = 0", pos: "right-[8%] top-[18%]", delay: "1.5s" },
+  { text: "e^(iπ) + 1 = 0", pos: "right-[8%] top-[18%]", delay: "1.5s" },
   { text: "Σ 1/n² = π²/6", pos: "left-[12%] bottom-[18%]", delay: "3s" },
   { text: "∇·E = ρ/ε₀", pos: "right-[14%] bottom-[22%]", delay: "2s" },
   { text: "PV = nRT", pos: "left-[45%] top-[10%]", delay: "4s" },
@@ -40,7 +40,7 @@ export default async function Home() {
   return (
     <main className="overflow-hidden">
       {/* ================= 1. HERO ================= */}
-      <section className="relative isolate bg-[#f7f9ff] text-[#0b0f1e]">
+      <section className="relative isolate overflow-hidden bg-[#f7f9ff] text-[#0b0f1e]">
         {/* moving colored lights */}
         <div className="blob left-[-10%] top-[-10%] h-[500px] w-[500px] bg-[#1240e0]" />
         <div className="blob right-[-5%] top-[20%] h-[420px] w-[420px] bg-[#c084fc]" style={{ animationDelay: "-5s" }} />
