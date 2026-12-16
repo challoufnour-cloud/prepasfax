@@ -27,11 +27,6 @@ async function getData(subject: string, year: number) {
   return { name: subj?.name ?? subject, chapters: chapters ?? [] };
 }
 
-// builds the web address of a PDF from its name in the bucket
-function pdfUrl(path: string) {
-  return supabase.storage.from("documents").getPublicUrl(path).data.publicUrl;
-}
-
 type Params = Promise<{ section: string; year: string; subject: string }>;
 
 // 1) the page: NOT async, renders instantly
@@ -70,7 +65,7 @@ async function SubjectContent({ params }: { params: Params }) {
               <ul className="ml-6 text-sm">
                 {ch.documents.map((d: any) => (
                   <li key={d.id}>
-                    <a href={pdfUrl(d.file_path)} target="_blank" className="text-blue-600 underline">
+                    <a href={`/doc/${d.id}`} target="_blank" className="text-blue-600 underline">
                       [{d.type}] {d.title}
                     </a>{" "}
                     {d.is_premium && "🔒"}
