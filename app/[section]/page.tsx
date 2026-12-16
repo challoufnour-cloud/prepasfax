@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import NextLink from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -33,6 +34,7 @@ export default function SectionPage({ params }: { params: Params }) {
 // 2) the content: waits for params + database
 async function SectionContent({ params }: { params: Params }) {
   const { section } = await params;
+    if (!["mp", "pc", "pt"].includes(section)) notFound();
   const rows = await getSubjects(section.toUpperCase());
 
   return (

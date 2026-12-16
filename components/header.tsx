@@ -25,7 +25,10 @@ export default async function Header() {
           <button className="text-sm underline">Déconnexion</button>
         </form>
       ) : (
-        <NextLink href="/login" className="text-sm underline">Se connecter</NextLink>
+        <div className="flex gap-4 text-sm">
+          <NextLink href="/login" className="underline">Se connecter</NextLink>
+          <NextLink href="/signup" className="bg-blue-600 text-white rounded px-3 py-1">S'inscrire</NextLink>
+        </div>
       )}
     </header>
   );

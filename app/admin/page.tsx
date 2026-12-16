@@ -1,6 +1,7 @@
 // File: app/admin/page.tsx
 import { Suspense } from "react";
 import { connection } from "next/server";
+import NextLink from "next/link";
 import { createServerSupabase } from "@/lib/supabase-server";
 import UploadForm from "@/components/upload-form";
 
@@ -8,6 +9,9 @@ export default function AdminPage() {
   return (
     <main className="p-10 max-w-xl">
       <h1 className="text-3xl font-bold">Espace admin</h1>
+      <NextLink href="/admin/abonnements" className="text-blue-600 underline">
+        Gérer les abonnements →
+      </NextLink>
       <Suspense fallback={<p className="mt-4 text-gray-400">Chargement…</p>}>
         <AdminContent />
       </Suspense>
