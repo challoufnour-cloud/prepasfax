@@ -1,25 +1,30 @@
-import { Suspense } from "react";
-import Header from "@/components/header";
+// File: app/layout.tsx  (v2: + handwritten font "Caveat")
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Suspense } from "react";
+import { Inter, Space_Grotesk, Caveat } from "next/font/google";
+import Header from "@/components/header";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
   title: "Prépa Sfax",
-  description: "Cours, TD et concours corrigés pour les prépas MP, PC, PT",
+  description: "Cours, TD corrigés, DS et sujets de concours pour les prépas MP, PC, PT et BG.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased font-sans`}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${caveat.variable} h-full antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col">
-        <Suspense fallback={<div className="h-14 border-b" />}>
+      <body className="min-h-full">
+        <Suspense fallback={<div className="h-16 border-b" />}>
           <Header />
         </Suspense>
         {children}

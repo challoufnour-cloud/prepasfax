@@ -1,4 +1,4 @@
-// File: app/[section]/[year]/[subject]/page.tsx
+// File: app/[section]/[year]/[subject]/page.tsx  (v3: cahier pastel)
 import { Suspense } from "react";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
@@ -65,27 +65,25 @@ async function SubjectContent({ params }: { params: Params }) {
   return (
     <main className="overflow-hidden">
       {/* ===== Title band ===== */}
-      <section className="relative isolate overflow-hidden bg-[#f7f9ff]">
-        <div className="blob left-[-10%] top-[-30%] h-[400px] w-[400px] bg-[#8b5cf6]" />
-        <div className="blob right-[-5%] top-[-20%] h-[350px] w-[350px] bg-[#1240e0]" style={{ animationDelay: "-6s" }} />
-        <div className="grid-bg absolute inset-0" />
+      <section className="paper relative border-b-2 border-[#0b0f1e]">
+        <div className="pointer-events-none absolute bottom-0 left-[6%] top-0 hidden w-0.5 bg-red-300/70 md:block" />
 
         <div className="relative mx-auto max-w-5xl px-6 pb-14 pt-14">
           <NextLink
             href={`/${section}`}
-            className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-gray-700 transition hover:scale-105"
+            className="brutal inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold"
           >
             ← Section {section.toUpperCase()}
           </NextLink>
           <h1 className="rise mt-6 font-title text-5xl font-bold tracking-tight sm:text-6xl">
-            <span className="gradient-text">{name}</span>
+            <span className="highlight">{name}</span>
           </h1>
           <div className="rise mt-5 flex flex-wrap gap-3 text-sm" style={{ animationDelay: "0.1s" }}>
-            <span className="glass rounded-full px-4 py-1.5 font-semibold">
+            <span className="rounded-full border-2 border-[#0b0f1e] bg-[#b9d4ff] px-4 py-1.5 font-semibold">
               {section.toUpperCase()} · {year === "1" ? "1ère année" : "2ème année"}
             </span>
-            <span className="glass rounded-full px-4 py-1.5">📚 {chapters.length} chapitres</span>
-            <span className="glass rounded-full px-4 py-1.5">📄 {docCount} documents</span>
+            <span className="rounded-full border-2 border-[#0b0f1e] bg-[#fff3a3] px-4 py-1.5">📚 {chapters.length} chapitres</span>
+            <span className="rounded-full border-2 border-[#0b0f1e] bg-[#ffd1dc] px-4 py-1.5">📄 {docCount} documents</span>
           </div>
         </div>
       </section>
@@ -93,22 +91,22 @@ async function SubjectContent({ params }: { params: Params }) {
       {/* ===== Chapters timeline ===== */}
       <div className="relative mx-auto max-w-5xl px-6 py-14">
         {/* vertical gradient line */}
-        <div className="absolute bottom-14 left-[47px] top-14 hidden w-0.5 bg-gradient-to-b from-[#1240e0] via-[#8b5cf6] to-[#ff6f59] opacity-30 sm:block" />
+        <div className="absolute bottom-14 left-[47px] top-14 hidden w-0 border-l-2 border-dashed border-[#8fb6ff] sm:block" />
 
         <div className="space-y-6">
           {chapters.map((c, i) => (
             <section key={c.id} className="relative flex gap-5">
-              <span className="relative z-10 hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1240e0] to-[#8b5cf6] font-title font-bold text-white shadow-lg sm:flex">
+              <span className="relative z-10 hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#0b0f1e] bg-[#b9d4ff] font-title font-bold shadow-[3px_3px_0_#0b0f1e] sm:flex">
                 {i + 1}
               </span>
 
               <div
-                className={`flex-1 rounded-3xl border p-6 transition hover:shadow-[0_20px_50px_-20px_rgba(18,64,224,0.35)] ${
-                  c.documents.length > 0 ? "border-[#1240e0]/20 bg-white" : "border-gray-100 bg-gray-50/60"
+                className={`flex-1 rounded-3xl border p-6 transition ${
+                  c.documents.length > 0 ? "border-2 border-[#0b0f1e] bg-white shadow-[5px_5px_0_#0b0f1e]" : "border-gray-200 bg-white/70"
                 }`}
               >
                 <h2 className="font-title text-xl font-bold">
-                  <span className="mr-2 text-[#8b5cf6] sm:hidden">{i + 1}.</span>
+                  <span className="mr-2 text-[#5b8def] sm:hidden">{i + 1}.</span>
                   {c.title}
                 </h2>
 
@@ -121,7 +119,7 @@ async function SubjectContent({ params }: { params: Params }) {
                         <a
                           href={`/doc/${d.id}`}
                           target="_blank"
-                          className="group flex items-center gap-3 rounded-2xl border border-gray-100 bg-[#f7f9ff] px-4 py-3 transition hover:-translate-y-0.5 hover:border-[#1240e0]/40 hover:bg-white hover:shadow-md"
+                          className="group flex items-center gap-3 rounded-2xl border border-gray-100 bg-[#f4f8ff] px-4 py-3 transition hover:-translate-y-0.5 hover:border-[#5b8def] hover:bg-[#e3eeff]"
                         >
                           <span
                             className={`rounded-lg px-2.5 py-1 text-xs font-bold uppercase ${
@@ -130,9 +128,9 @@ async function SubjectContent({ params }: { params: Params }) {
                           >
                             {d.type}
                           </span>
-                          <span className="flex-1 font-medium group-hover:text-[#1240e0]">{d.title}</span>
+                          <span className="flex-1 font-medium group-hover:text-[#5b8def]">{d.title}</span>
                           {d.is_premium ? (
-                            <span className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                            <span className="rounded-full bg-[#ffd1dc] px-3 py-1 text-xs font-bold text-[#b4235a]">
                               🔒 Premium
                             </span>
                           ) : (
@@ -140,7 +138,7 @@ async function SubjectContent({ params }: { params: Params }) {
                               Gratuit
                             </span>
                           )}
-                          <span className="text-gray-300 transition group-hover:translate-x-1 group-hover:text-[#1240e0]">→</span>
+                          <span className="text-gray-300 transition group-hover:translate-x-1 group-hover:text-[#5b8def]">→</span>
                         </a>
                       </li>
                     ))}

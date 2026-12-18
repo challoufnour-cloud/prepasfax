@@ -8,16 +8,20 @@
   --color-ink: #0b0f1e;
   --font-sans: var(--font-inter);
   --font-title: var(--font-space-grotesk);
+  --font-hand: var(--font-caveat);
 }
 
 html { scroll-behavior: smooth; }
 body { background: #ffffff; color: #0b0f1e; }
 
-/* Hand cursor on every clickable button */
+/* Hand cursor on every clickable button (Tailwind v4 removed it) */
 button:not(:disabled),
 [role="button"]:not(:disabled) { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 
+/* ---------- Effects for the "wow" design ---------- */
+
+/* Text with a blue → orange gradient */
 .gradient-text {
   background: linear-gradient(90deg, #1240e0 0%, #8b5cf6 50%, #ff6f59 100%);
   -webkit-background-clip: text;
@@ -25,6 +29,7 @@ button:disabled { cursor: not-allowed; }
   color: transparent;
 }
 
+/* Thin grid lines in the background */
 .grid-bg {
   background-image:
     linear-gradient(rgba(18,64,224,0.07) 1px, transparent 1px),
@@ -34,6 +39,7 @@ button:disabled { cursor: not-allowed; }
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
+/* Frosted glass card */
 .glass {
   background: rgba(255,255,255,0.65);
   border: 1px solid rgba(255,255,255,0.9);
@@ -41,6 +47,7 @@ button:disabled { cursor: not-allowed; }
   backdrop-filter: blur(14px);
 }
 
+/* Big blurry colored circles that move slowly */
 .blob {
   position: absolute;
   border-radius: 9999px;
@@ -55,12 +62,16 @@ button:disabled { cursor: not-allowed; }
   66% { transform: translate(-30px, 30px) scale(0.95); }
 }
 
-.float { animation: float 7s ease-in-out infinite; }
+/* Math symbols floating up and down */
+.float {
+  animation: float 7s ease-in-out infinite;
+}
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-22px) rotate(6deg); }
 }
 
+/* Endless horizontal scrolling band */
 .marquee {
   display: flex;
   width: max-content;
@@ -71,12 +82,16 @@ button:disabled { cursor: not-allowed; }
   to { transform: translateX(-50%); }
 }
 
-.rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+/* Elements appear by sliding up */
+.rise {
+  animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both;
+}
 @keyframes rise {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Card with a glowing gradient border on hover */
 .glow-card {
   position: relative;
   border-radius: 1.5rem;
@@ -96,6 +111,85 @@ button:disabled { cursor: not-allowed; }
 .glow-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -20px rgba(18,64,224,.45); }
 .glow-card:hover::before { opacity: 1; }
 
+/* Respect users who don't want animations */
+
+
+/* Pastel background for the student dashboard */
+.dash-bg {
+  background-color: #f6f7fb;
+  background-image:
+    radial-gradient(circle at 8% 10%, rgba(18,64,224,0.10) 0, transparent 35%),
+    radial-gradient(circle at 92% 18%, rgba(255,111,89,0.12) 0, transparent 30%),
+    radial-gradient(circle at 75% 90%, rgba(139,92,246,0.12) 0, transparent 35%),
+    radial-gradient(circle at 15% 85%, rgba(16,185,129,0.08) 0, transparent 30%),
+    radial-gradient(rgba(18,64,224,0.12) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 22px 22px;
+  background-attachment: fixed;
+}
+
+/* ---------- "Cahier de prépa" home page ---------- */
+
+/* Grid paper */
+.paper {
+  background-color: #fdfcf7;
+  background-image:
+    linear-gradient(#dde6fb 1px, transparent 1px),
+    linear-gradient(90deg, #dde6fb 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Yellow highlighter behind text */
+.highlight {
+  background: linear-gradient(transparent 58%, #ffe066 58%, #ffe066 92%, transparent 92%);
+  padding: 0 0.15em;
+}
+
+/* Bold "cartoon" button / card: black border + hard shadow */
+.brutal {
+  border: 2px solid #0b0f1e;
+  box-shadow: 5px 5px 0 #0b0f1e;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.brutal:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #0b0f1e; }
+.brutal:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #0b0f1e; }
+
+/* Post-it note */
+.postit {
+  position: relative;
+  box-shadow: 0 18px 30px -14px rgba(11,15,30,.35);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.postit:hover { transform: rotate(0deg) translateY(-10px) scale(1.04) !important; }
+
+/* Piece of tape on top of a note */
+.tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255,255,255,.55);
+  border-left: 2px dashed rgba(0,0,0,.06);
+  border-right: 2px dashed rgba(0,0,0,.06);
+  backdrop-filter: blur(2px);
+}
+
+/* A sheet of paper with lines */
+.sheet {
+  background-color: #ffffff;
+  background-image: linear-gradient(#e8eefc 1px, transparent 1px);
+  background-size: 100% 32px;
+  box-shadow: 0 25px 50px -20px rgba(11,15,30,.35);
+}
+
+/* Slow swing for decorations */
+.sway { animation: sway 6s ease-in-out infinite; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .blob, .float, .marquee, .rise { animation: none; }
+  .blob, .float, .marquee, .rise, .sway { animation: none; }
 }
