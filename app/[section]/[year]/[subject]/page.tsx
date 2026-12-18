@@ -19,7 +19,7 @@ const typeStyles: Record<string, string> = {
 
 // all combinations of year + subject (under each section)
 export async function generateStaticParams() {
-  const subjects = ["maths", "phys", "chim", "info", "sti", "techno", "fr", "en"];
+  const subjects = ["maths", "phys", "chim", "info", "sti", "techno", "fr", "en", "bio", "geo"];
   return ["1", "2"].flatMap((year) => subjects.map((subject) => ({ year, subject })));
 }
 
@@ -55,7 +55,7 @@ export default function SubjectPage({ params }: { params: Params }) {
 // 2) the content: async, waits for params + database
 async function SubjectContent({ params }: { params: Params }) {
   const { section, year, subject } = await params;
-  if (!["mp", "pc", "pt"].includes(section) || !["1", "2"].includes(year)) notFound();
+  if (!["mp", "pc", "pt", "bg"].includes(section) || !["1", "2"].includes(year)) notFound();
 
   const { name, chapters } = await getData(subject, Number(year));
   if (!name) notFound();

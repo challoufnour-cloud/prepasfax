@@ -8,6 +8,7 @@ const sectionNames: Record<string, string> = {
   mp: "Mathématiques et Physique",
   pc: "Physique et Chimie",
   pt: "Physique et Technologie",
+  bg: "Biologie et Géologie",
 };
 
 // Icon + color gradient for each subject
@@ -20,10 +21,12 @@ const subjectStyle: Record<string, { icon: string; color: string }> = {
   techno: { icon: "🛠️", color: "from-amber-400 to-orange-600" },
   fr: { icon: "📖", color: "from-rose-400 to-pink-600" },
   en: { icon: "💬", color: "from-orange-400 to-rose-500" },
+  bio: { icon: "🧬", color: "from-green-400 to-emerald-600" },
+  geo: { icon: "🌋", color: "from-amber-500 to-red-500" },
 };
 
 export function generateStaticParams() {
-  return [{ section: "mp" }, { section: "pc" }, { section: "pt" }];
+  return [{ section: "mp" }, { section: "pc" }, { section: "pt" }, { section: "bg" }];
 }
 
 async function getSubjects(code: string) {
@@ -54,7 +57,7 @@ async function SectionContent({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
-  if (!["mp", "pc", "pt"].includes(section)) notFound();
+  if (!["mp", "pc", "pt", "bg"].includes(section)) notFound();
 
   const subjects = await getSubjects(section.toUpperCase());
 

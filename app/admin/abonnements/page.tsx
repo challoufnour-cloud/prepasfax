@@ -59,6 +59,7 @@ async function Content() {
             <option value="MP">MP</option>
             <option value="PC">PC</option>
             <option value="PT">PT</option>
+            <option value="BG">BG</option>
           </select>
           <select name="year" className="border rounded p-2">
             <option value="1">1ère année</option>

@@ -27,7 +27,19 @@ export async function proxy(request: NextRequest) {
   );
 
   // This call refreshes the session if needed
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // A logged-in student who opens the home page goes to their dashboard
+  if (user && request.nextUrl.pathname === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/espace";
+    const redirect = NextResponse.redirect(url);
+    // keep the renewed login cookies
+    response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+    return redirect;
+  }
 
   return response;
 }

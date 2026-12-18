@@ -6,11 +6,12 @@ const sectionInfo: Record<string, { title: string; emoji: string; color: string 
   MP: { title: "Mathématiques et Physique", emoji: "∑", color: "from-blue-500 to-indigo-600" },
   PC: { title: "Physique et Chimie", emoji: "⚗", color: "from-violet-500 to-fuchsia-600" },
   PT: { title: "Physique et Technologie", emoji: "⚙", color: "from-orange-400 to-rose-500" },
+  BG: { title: "Biologie et Géologie", emoji: "🧬", color: "from-emerald-400 to-teal-600" },
 };
 
 const subjectsBand = [
   "Mathématiques", "Physique", "Chimie", "Informatique",
-  "Sciences de l'ingénieur", "Technologie", "Français", "Anglais",
+  "Sciences de l'ingénieur", "Technologie", "Biologie", "Géologie", "Français", "Anglais",
 ];
 
 // Formulas that float in the background of the hero
@@ -77,7 +78,7 @@ export default async function Home() {
             className="rise mx-auto mt-6 max-w-2xl text-lg text-gray-600"
             style={{ animationDelay: "0.2s" }}
           >
-            Cours, TD corrigés, DS et sujets de concours pour MP, PC et PT.
+            Cours, TD corrigés, DS et sujets de concours pour MP, PC, PT et BG.
             Tout le programme, rangé et prêt à réviser.
           </p>
 
@@ -102,8 +103,8 @@ export default async function Home() {
             style={{ animationDelay: "0.4s" }}
           >
             {[
-              { n: "3", label: "sections" },
-              { n: "8", label: "matières" },
+              { n: String(sections.length), label: "sections" },
+              { n: "10", label: "matières" },
               { n: `${chapterCount}+`, label: "chapitres" },
             ].map((s) => (
               <div key={s.label} className="glass rounded-2xl p-5">
@@ -133,7 +134,7 @@ export default async function Home() {
         </p>
         <h2 className="mt-2 font-title text-4xl font-bold">Choisis ta section</h2>
 
-        <div className="isolate mt-12 grid gap-8 md:grid-cols-3">
+        <div className="isolate mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map((s) => {
             const info = sectionInfo[s.code];
             return (

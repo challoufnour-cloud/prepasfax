@@ -1,3 +1,4 @@
+// File: components/header.tsx  (v2: + Mon espace)
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -33,7 +34,12 @@ export default async function Header() {
         {/* Right side */}
         {user ? (
           <div className="flex items-center gap-4 text-sm">
-            <span className="hidden text-gray-600 sm:inline">{user.email}</span>
+            <NextLink
+              href="/espace"
+              className="flex items-center gap-2 rounded-full bg-[#eef2ff] px-4 py-2 font-semibold text-[#1240e0] transition hover:bg-[#1240e0] hover:text-white"
+            >
+              👤 Mon espace
+            </NextLink>
             <form action={logout}>
               <button
                 type="submit"

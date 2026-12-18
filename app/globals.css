@@ -13,6 +13,11 @@
 html { scroll-behavior: smooth; }
 body { background: #ffffff; color: #0b0f1e; }
 
+/* Hand cursor on every clickable button */
+button:not(:disabled),
+[role="button"]:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
 .gradient-text {
   background: linear-gradient(90deg, #1240e0 0%, #8b5cf6 50%, #ff6f59 100%);
   -webkit-background-clip: text;
