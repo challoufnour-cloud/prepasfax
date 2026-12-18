@@ -157,15 +157,14 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="relative isolate flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-[#f7f9ff] px-6 py-16">
-      <div className="blob right-[-10%] top-[-10%] h-[420px] w-[420px] bg-[#8b5cf6]" />
-      <div className="blob bottom-[-15%] left-[-10%] h-[420px] w-[420px] bg-[#1240e0]" style={{ animationDelay: "-7s" }} />
-      <div className="grid-bg absolute inset-0" />
+    <main className="paper relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-6 py-16">
+      <div className="pointer-events-none absolute bottom-0 left-[6%] top-0 hidden w-0.5 bg-red-300/70 md:block" />
 
-      <div className="rise glass relative w-full max-w-lg rounded-3xl p-8 sm:p-10">
-        <p className="text-4xl">🚀</p>
+      <div className="rise relative w-full max-w-lg rounded-3xl border-2 border-[#0b0f1e] bg-white p-8 shadow-[6px_6px_0_#0b0f1e] sm:p-10">
+        <span className="tape" />
+        <p className="-rotate-2 font-hand text-3xl text-[#5b8def]">Bienvenue 🚀</p>
         <h1 className="mt-3 font-title text-4xl font-bold">
-          Crée ton <span className="gradient-text">compte</span>
+          Crée ton <span className="highlight">compte</span>
         </h1>
         <p className="mt-2 text-gray-600">Gratuit, en 30 secondes. Accède tout de suite aux documents gratuits.</p>
 
@@ -178,7 +177,7 @@ export default function SignupPage() {
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Yasmine"
-                className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 font-normal outline-none transition focus:ring-4 ${!firstName ? "border-gray-200 focus:border-[#8b5cf6] focus:ring-[#8b5cf6]/15" : checkName(firstName) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"}`}
+                className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 font-normal outline-none transition focus:ring-4 ${!firstName ? "border-gray-200 focus:border-[#5b8def] focus:ring-[#b9d4ff]/60" : checkName(firstName) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"}`}
               />
               {checkName(firstName) && <span className="mt-1 block text-xs font-normal text-red-500">{checkName(firstName)}</span>}
             </label>
@@ -189,7 +188,7 @@ export default function SignupPage() {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Ben Ali"
-                className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 font-normal outline-none transition focus:ring-4 ${!lastName ? "border-gray-200 focus:border-[#8b5cf6] focus:ring-[#8b5cf6]/15" : checkName(lastName) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"}`}
+                className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 font-normal outline-none transition focus:ring-4 ${!lastName ? "border-gray-200 focus:border-[#5b8def] focus:ring-[#b9d4ff]/60" : checkName(lastName) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"}`}
               />
               {checkName(lastName) && <span className="mt-1 block text-xs font-normal text-red-500">{checkName(lastName)}</span>}
             </label>
@@ -210,7 +209,7 @@ export default function SignupPage() {
                 inputMode="numeric"
                 maxLength={11}
                 className={`w-full rounded-r-xl border bg-white px-4 py-3 font-normal outline-none transition focus:ring-4 ${
-                  !phone ? "border-gray-200 focus:border-[#8b5cf6] focus:ring-[#8b5cf6]/15" : checkPhone(phone) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"
+                  !phone ? "border-gray-200 focus:border-[#5b8def] focus:ring-[#b9d4ff]/60" : checkPhone(phone) ? "border-red-300 focus:ring-red-300/20" : "border-green-400 focus:ring-green-400/20"
                 }`}
               />
             </div>
@@ -228,8 +227,8 @@ export default function SignupPage() {
                   onClick={() => setSection(s)}
                   className={`rounded-xl border py-3 font-title text-lg font-bold transition ${
                     section === s
-                      ? "border-transparent bg-gradient-to-br from-[#1240e0] to-[#8b5cf6] text-white shadow-lg"
-                      : "border-gray-200 bg-white hover:border-[#8b5cf6]"
+                      ? "border-2 border-[#0b0f1e] bg-[#b9d4ff] shadow-[3px_3px_0_#0b0f1e]"
+                      : "border-2 border-gray-200 bg-white hover:border-[#0b0f1e]"
                   }`}
                 >
                   {s}
@@ -252,8 +251,8 @@ export default function SignupPage() {
                   onClick={() => setYear(y.v)}
                   className={`rounded-xl border py-3 font-semibold transition ${
                     year === y.v
-                      ? "border-transparent bg-gradient-to-br from-[#8b5cf6] to-[#ff6f59] text-white shadow-lg"
-                      : "border-gray-200 bg-white hover:border-[#8b5cf6]"
+                      ? "border-2 border-[#0b0f1e] bg-[#fff3a3] shadow-[3px_3px_0_#0b0f1e]"
+                      : "border-2 border-gray-200 bg-white hover:border-[#0b0f1e]"
                   }`}
                 >
                   {y.label}
@@ -273,7 +272,7 @@ export default function SignupPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 pr-10 font-normal outline-none transition focus:ring-4 ${
                   !email
-                    ? "border-gray-200 focus:border-[#8b5cf6] focus:ring-[#8b5cf6]/15"
+                    ? "border-gray-200 focus:border-[#5b8def] focus:ring-[#b9d4ff]/60"
                     : checkEmail(email).ok
                       ? "border-green-400 focus:ring-green-400/20"
                       : "border-red-300 focus:ring-red-300/20"
@@ -292,7 +291,7 @@ export default function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setEmail(checkEmail(email).fix!)}
-                    className="font-semibold text-[#1240e0] underline"
+                    className="font-semibold text-[#5b8def] underline"
                   >
                     Corriger
                   </button>
@@ -308,13 +307,13 @@ export default function SignupPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#8b5cf6] focus:ring-4 focus:ring-[#8b5cf6]/15"
+              className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#5b8def] focus:ring-4 focus:ring-[#b9d4ff]/60"
             />
           </label>
 
           {/* Strength meter + rules checklist */}
           {password.length > 0 && (
-            <div className="rounded-xl bg-white/70 p-4">
+            <div className="rounded-xl border-2 border-dashed border-gray-200 bg-[#fdfcf7] p-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-600">Sécurité du mot de passe</span>
                 <span className={`font-bold ${getStrength(password).text}`}>
@@ -351,7 +350,7 @@ export default function SignupPage() {
 
           <button
             disabled={busy || (password.length > 0 && getStrength(password).level === 1)}
-            className="mt-2 rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#ff6f59] py-3.5 font-semibold text-white shadow-[0_15px_40px_-10px_rgba(139,92,246,0.7)] transition hover:scale-[1.02] disabled:opacity-60"
+            className="brutal mt-2 rounded-2xl bg-[#b9d4ff] py-3.5 font-semibold text-[#0b0f1e] disabled:opacity-60"
           >
             {busy ? "Création…" : "Créer mon compte →"}
           </button>
@@ -359,7 +358,7 @@ export default function SignupPage() {
 
         <p className="mt-6 text-center text-sm text-gray-600">
           Déjà un compte ?{" "}
-          <NextLink href="/login" className="font-semibold text-[#1240e0] hover:underline">
+          <NextLink href="/login" className="font-semibold text-[#5b8def] hover:underline">
             Se connecter
           </NextLink>
         </p>
