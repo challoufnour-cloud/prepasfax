@@ -25,7 +25,7 @@ export async function createDocument(input: {
   if (error) return { error: error.message };
 
   updateTag("documents");   // refresh the cached chapter pages
-  revalidatePath("/admin"); // refresh the documents list below the form
+  revalidatePath("/admin", "layout"); // refresh the documents list below the form
   return { error: null };
 }
 
@@ -40,7 +40,7 @@ export async function deleteDocument(formData: FormData) {
   if (error) throw new Error(error.message);
 
   updateTag("documents");
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }
 
 // Switch a document between free and premium
@@ -56,5 +56,5 @@ export async function togglePremium(formData: FormData) {
   if (error) throw new Error(error.message);
 
   updateTag("documents");
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
 }

@@ -1,107 +1,147 @@
-// File: app/admin/page.tsx
+// File: app/admin/page.tsx   (overview with stats)
 import { Suspense } from "react";
-import { connection } from "next/server";
 import NextLink from "next/link";
-import { createServerSupabase } from "@/lib/supabase-server";
-import UploadForm from "@/components/upload-form";
-import { deleteDocument, togglePremium } from "./actions";
+import { requireAdmin } from "@/lib/admin";
 
-export default function AdminPage() {
+export default function AdminHome() {
   return (
-    <main className="p-10 max-w-3xl">
-      <h1 className="text-3xl font-bold">Espace admin</h1>
-      <NextLink href="/admin/abonnements" className="text-blue-600 underline">
-        Gérer les abonnements →
-      </NextLink>
-      <Suspense fallback={<p className="mt-4 text-gray-400">Chargement…</p>}>
-        <AdminContent />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p className="text-gray-400">Chargement…</p>}>
+      <Overview />
+    </Suspense>
   );
 }
 
-async function AdminContent() {
-  await connection(); // depends on who is logged in
-  const supabase = await createServerSupabase();
+async function Overview() {
+  const supabase = await requireAdmin();
+  const today = new Date().toISOString().slice(0, 10);
 
-  // 1. who is logged in?
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return <p className="mt-4">Connecte-toi d'abord.</p>;
+  // counts (head: true = only the number, no rows)
+  const [students, activeSubs, docs, premiumDocs, chapters] = await Promise.all([
+    supabase.from("profiles").select("*", { count: "exact", head: true }).eq("role", "student"),
+    supabase.from("subscriptions").select("*", { count: "exact", head: true }).gte("ends_at", today),
+    supabase.from("documents").select("*", { count: "exact", head: true }),
+    supabase.from("documents").select("*", { count: "exact", head: true }).eq("is_premium", true),
+    supabase.from("chapters").select("*", { count: "exact", head: true }),
+  ]);
 
-  // 2. is this person an admin?
-  const { data: profile } = await supabase
-    .from("profiles").select("role").eq("id", user.id).single();
-  if (profile?.role !== "admin") {
-    return <p className="mt-4 text-red-600">Accès réservé aux administrateurs.</p>;
-  }
+  // students per section
+  const { data: allStudents } = await supabase
+    .from("profiles")
+    .select("section_code")
+    .eq("role", "student");
+  const perSection: Record<string, number> = { MP: 0, PC: 0, PT: 0, BG: 0, "—": 0 };
+  (allStudents ?? []).forEach((p) => {
+    const k = p.section_code ?? "—";
+    perSection[k] = (perSection[k] ?? 0) + 1;
+  });
+  const maxSection = Math.max(1, ...Object.values(perSection));
 
-  // 3. all chapters, for the dropdown list
-  const { data: chapters } = await supabase
-    .from("chapters")
-    .select("id, title, year, subjects(name)")
-    .order("subject_code")
-    .order("year")
-    .order("position");
-
-  const options = (chapters ?? []).map((c: any) => ({
-    id: c.id,
-    label: `${c.subjects.name} · ${c.year === 1 ? "1ère" : "2ème"} année · ${c.title}`,
-  }));
-
-  // 4. all documents, newest first, with their chapter + subject
-  const { data: documents } = await supabase
+  // latest signups + latest documents
+  const { data: latest } = await supabase
+    .from("profiles")
+    .select("id, first_name, last_name, email, section_code, year")
+    .eq("role", "student")
+    .order("created_at", { ascending: false })
+    .limit(5);
+  const { data: latestDocs } = await supabase
     .from("documents")
-    .select("id, title, type, is_premium, file_path, chapters(title, year, subjects(name))")
-    .order("created_at", { ascending: false });
+    .select("id, title, type, is_premium, created_at, chapters(title, subjects(name))")
+    .order("created_at", { ascending: false })
+    .limit(5);
+
+  const stats = [
+    { n: students.count ?? 0, label: "Élèves inscrits", icon: "👩‍🎓", bg: "bg-[#c9e8ff]" },
+    { n: activeSubs.count ?? 0, label: "Abonnés actifs", icon: "⭐", bg: "bg-[#fff3a3]" },
+    { n: docs.count ?? 0, label: `Documents (${premiumDocs.count ?? 0} premium)`, icon: "📄", bg: "bg-[#ccf5d3]" },
+    { n: chapters.count ?? 0, label: "Chapitres", icon: "🧩", bg: "bg-[#ffd1dc]" },
+  ];
 
   return (
-    <>
-      <h2 className="mt-8 text-xl font-semibold">Ajouter un document</h2>
-      <UploadForm chapters={options} />
+    <div className="space-y-8">
+      {/* stat cards */}
+      <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className={`rounded-2xl border-2 border-[#0b0f1e] p-5 shadow-[4px_4px_0_#0b0f1e] ${s.bg}`}>
+            <span className="text-2xl">{s.icon}</span>
+            <p className="mt-3 font-title text-4xl font-bold">{s.n}</p>
+            <p className="text-sm text-gray-700">{s.label}</p>
+          </div>
+        ))}
+      </div>
 
-      <h2 className="mt-10 text-xl font-semibold">Documents ({documents?.length ?? 0})</h2>
-      <table className="mt-2 w-full text-sm">
-        <thead>
-          <tr className="text-left border-b">
-            <th className="py-2">Titre</th>
-            <th>Chapitre</th>
-            <th>Type</th>
-            <th>Accès</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {(documents ?? []).map((d: any) => (
-            <tr key={d.id} className="border-b">
-              <td className="py-2">
-                <a href={`/doc/${d.id}`} target="_blank" className="text-blue-600 underline">
-                  {d.title}
-                </a>
-              </td>
-              <td>
-                {d.chapters?.subjects?.name} {d.chapters?.year === 1 ? "1ère" : "2ème"} ·{" "}
-                {d.chapters?.title}
-              </td>
-              <td>{d.type}</td>
-              <td>
-                {/* click to switch free <-> premium */}
-                <form action={togglePremium}>
-                  <input type="hidden" name="id" value={d.id} />
-                  <input type="hidden" name="is_premium" value={String(d.is_premium)} />
-                  <button className="underline">{d.is_premium ? "🔒 Premium" : "Gratuit"}</button>
-                </form>
-              </td>
-              <td>
-                <form action={deleteDocument}>
-                  <input type="hidden" name="id" value={d.id} />
-                  <input type="hidden" name="file_path" value={d.file_path} />
-                  <button className="text-red-600 underline">Supprimer</button>
-                </form>
-              </td>
-            </tr>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* students per section */}
+        <section className="rounded-2xl border-2 border-[#0b0f1e] bg-white p-6">
+          <h2 className="font-title text-xl font-bold">Élèves par section</h2>
+          <div className="mt-5 space-y-3">
+            {Object.entries(perSection).map(([k, v]) => (
+              <div key={k} className="flex items-center gap-3">
+                <span className="w-10 font-title font-bold">{k}</span>
+                <div className="h-6 flex-1 rounded-full bg-gray-100">
+                  <div
+                    className="flex h-6 items-center justify-end rounded-full bg-[#b9d4ff] pr-2 text-xs font-bold"
+                    style={{ width: `${Math.max(8, (v / maxSection) * 100)}%` }}
+                  >
+                    {v}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-gray-400">« — » = profil pas encore complété</p>
+        </section>
+
+        {/* latest signups */}
+        <section className="rounded-2xl border-2 border-[#0b0f1e] bg-white p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-title text-xl font-bold">Derniers inscrits</h2>
+            <NextLink href="/admin/eleves" className="text-sm font-semibold text-[#5b8def] hover:underline">
+              Tous les élèves →
+            </NextLink>
+          </div>
+          <ul className="mt-4 divide-y divide-gray-100">
+            {(latest ?? []).map((p) => (
+              <li key={p.id} className="flex items-center gap-3 py-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e3eeff] text-sm font-bold">
+                  {((p.first_name?.[0] ?? "") + (p.last_name?.[0] ?? "")).toUpperCase() || "?"}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold">
+                    {[p.first_name, p.last_name].filter(Boolean).join(" ") || "Sans nom"}
+                  </p>
+                  <p className="truncate text-xs text-gray-500">{p.email}</p>
+                </div>
+                <span className="text-xs font-semibold text-gray-500">
+                  {p.section_code ? `${p.section_code} ${p.year ?? ""}` : "—"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      {/* latest documents */}
+      <section className="rounded-2xl border-2 border-[#0b0f1e] bg-white p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-title text-xl font-bold">Derniers documents</h2>
+          <NextLink href="/admin/documents" className="text-sm font-semibold text-[#5b8def] hover:underline">
+            Ajouter / gérer →
+          </NextLink>
+        </div>
+        <ul className="mt-4 divide-y divide-gray-100">
+          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+          {(latestDocs ?? []).map((d: any) => (
+            <li key={d.id} className="flex items-center gap-3 py-2.5 text-sm">
+              <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-bold uppercase">{d.type}</span>
+              <span className="flex-1 truncate font-medium">{d.title}</span>
+              <span className="hidden truncate text-gray-500 sm:inline">
+                {d.chapters?.subjects?.name} · {d.chapters?.title}
+              </span>
+              <span>{d.is_premium ? "🔒" : "🆓"}</span>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </>
+        </ul>
+      </section>
+    </div>
   );
 }
