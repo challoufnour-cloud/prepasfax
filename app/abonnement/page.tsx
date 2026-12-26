@@ -1,39 +1,6 @@
-// File: app/abonnement/page.tsx   (offers page: Mois / Semestre / Année)
+// File: app/abonnement/page.tsx   (offers page v2: buttons go to /abonnement/payer)
 import NextLink from "next/link";
-
-// ✏️ Change prices here later (in DT)
-const PLANS = [
-  {
-    id: "mois",
-    name: "Mois",
-    price: 25,
-    per: "/ mois",
-    note: "Pour tester ou réviser un DS",
-    color: "#c9e0ff",
-    rotate: -2,
-    popular: false,
-  },
-  {
-    id: "semestre",
-    name: "Semestre",
-    price: 119,
-    per: "/ 5 mois",
-    note: "≈ 24 DT par mois",
-    color: "#fff3a3",
-    rotate: 0,
-    popular: true,
-  },
-  {
-    id: "annee",
-    name: "Année",
-    price: 199,
-    per: "/ 10 mois",
-    note: "≈ 20 DT par mois · le meilleur prix",
-    color: "#ccf5d3",
-    rotate: 2,
-    popular: false,
-  },
-];
+import { PLANS } from "@/lib/plans";
 
 const FEATURES = [
   "Tous les résumés de cours",
@@ -42,9 +9,6 @@ const FEATURES = [
   "Les sujets de concours",
   "Les nouveautés dès leur sortie",
 ];
-
-// ✏️ Put the real WhatsApp number here (8 digits, without +216)
-const WHATSAPP = "00000000";
 
 export default function AbonnementPage() {
   return (
@@ -96,16 +60,13 @@ export default function AbonnementPage() {
                 ))}
               </ul>
 
-              <a
-                href={`https://wa.me/216${WHATSAPP}?text=${encodeURIComponent(
-                  `Bonjour, je veux l'abonnement ${p.name} (${p.price} DT) sur Prépa Sfax.`
-                )}`}
-                target="_blank"
+              <NextLink
+                href={`/abonnement/payer?plan=${p.id}`}
                 className="brutal mt-7 block rounded-full py-3 text-center font-semibold"
                 style={{ background: p.color }}
               >
                 Je choisis {p.name} →
-              </a>
+              </NextLink>
             </div>
           ))}
         </div>
@@ -117,9 +78,9 @@ export default function AbonnementPage() {
           </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
-              { n: 1, icon: "👆", t: "Choisis ton offre", d: "Clique sur « Je choisis » : un message WhatsApp s'ouvre." },
-              { n: 2, icon: "💸", t: "Paie", d: "Par D17 ou virement bancaire. On t'envoie les coordonnées." },
-              { n: 3, icon: "🎉", t: "C'est activé !", d: "Envoie la preuve de paiement : ton compte passe Premium en moins de 24 h." },
+              { n: 1, icon: "👆", t: "Choisis ton offre", d: "Clique sur « Je choisis » (connecte-toi si besoin)." },
+              { n: 2, icon: "💸", t: "Paie", d: "Par D17 ou virement bancaire, puis envoie la photo du reçu." },
+              { n: 3, icon: "🎉", t: "C'est activé !", d: "On vérifie et ton compte passe Premium en moins de 24 h." },
             ].map((s) => (
               <div key={s.n} className="rounded-3xl border-2 border-dashed border-[#0b0f1e]/40 bg-white/80 p-6">
                 <div className="flex items-center gap-3">
