@@ -18,14 +18,18 @@ async function AdminContent() {
   // 3. all chapters, for the dropdown list
   const { data: chapters } = await supabase
     .from("chapters")
-    .select("id, title, year, subjects(name)")
+    .select("id, title, year, subject_code, subjects(name)")
     .order("subject_code")
     .order("year")
     .order("position");
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const options = (chapters ?? []).map((c: any) => ({
     id: c.id,
-    label: `${c.subjects.name} · ${c.year === 1 ? "1ère" : "2ème"} année · ${c.title}`,
+    title: c.title,
+    year: c.year,
+    subject_code: c.subject_code,
+    subject_name: c.subjects.name,
   }));
 
   // 4. all documents, newest first, with their chapter + subject

@@ -36,7 +36,8 @@ async function ElevesList({ searchParams }: { searchParams: SP }) {
     .from("subscriptions")
     .select("user_id, section_code, year, ends_at")
     .gte("ends_at", today);
-  const subByUser = new Map((subs ?? []).map((s) => [s.user_id, s]));
+  const subByUser = new Map<string, { section_code: string; year: number; ends_at: string }>();
+  (subs ?? []).forEach((s) => subByUser.set(s.user_id, s));
 
   const filters = ["", "MP", "PC", "PT", "BG"];
 
