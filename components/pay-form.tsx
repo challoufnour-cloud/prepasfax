@@ -1,4 +1,4 @@
-// File: components/pay-form.tsx   (student uploads the receipt -> payment request)
+// File: components/pay-form.tsx   (v2: D17 only, student uploads the receipt)
 "use client";
 
 import { useState } from "react";
@@ -15,7 +15,6 @@ type Props = {
 
 export default function PayForm({ userId, plan, amount, section, year }: Props) {
   const router = useRouter();
-  const [method, setMethod] = useState<"d17" | "virement">("d17");
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,7 +51,7 @@ export default function PayForm({ userId, plan, amount, section, year }: Props) 
       section_code: section,
       year,
       plan,
-      method,
+      method: "d17",
       amount,
       receipt_path: path,
     });
@@ -65,27 +64,10 @@ export default function PayForm({ userId, plan, amount, section, year }: Props) 
     router.refresh();
   }
 
-  const tab = (active: boolean) =>
-    `flex-1 rounded-xl border-2 px-4 py-3 font-semibold transition ${
-      active ? "border-[#0b0f1e] bg-[#b9d4ff] shadow-[3px_3px_0_#0b0f1e]" : "border-gray-200 bg-white hover:border-[#0b0f1e]"
-    }`;
-
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <p className="font-semibold">1. Comment as-tu payé ?</p>
-        <div className="mt-2 flex gap-3">
-          <button type="button" onClick={() => setMethod("d17")} className={tab(method === "d17")}>
-            📱 D17
-          </button>
-          <button type="button" onClick={() => setMethod("virement")} className={tab(method === "virement")}>
-            🏦 Virement
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <p className="font-semibold">2. Envoie la preuve de paiement</p>
+        <p className="font-semibold">Capture d&apos;écran de ton paiement D17</p>
         <label
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => { e.preventDefault(); pickFile(e.dataTransfer.files?.[0]); }}
@@ -95,7 +77,7 @@ export default function PayForm({ userId, plan, amount, section, year }: Props) 
         >
           <input type="file" accept="image/*,application/pdf" className="hidden" onChange={(e) => pickFile(e.target.files?.[0])} />
           <span className="text-3xl">{file ? "🧾" : "📸"}</span>
-          <span className="mt-2 font-semibold">{file ? file.name : "Photo ou capture du reçu"}</span>
+          <span className="mt-2 font-semibold">{file ? file.name : "Capture du paiement D17"}</span>
           <span className="text-xs text-gray-500">{file ? "clique pour changer" : "clique ou glisse le fichier ici (max 5 Mo)"}</span>
         </label>
       </div>

@@ -1,4 +1,4 @@
-// File: app/abonnement/payer/page.tsx   (payment instructions + receipt form)
+// File: app/abonnement/payer/page.tsx   (v2: D17 only)
 import { Suspense } from "react";
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
@@ -71,25 +71,26 @@ async function Payer({ searchParams }: { searchParams: Promise<{ plan?: string }
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {/* how to pay */}
           <div className={`${card} bg-[#fdfcf7]`}>
-            <h2 className="font-title text-xl font-bold">💸 Paie {plan.price} DT</h2>
-            <div className="mt-5 space-y-4 text-sm">
-              <div className="rounded-2xl bg-[#e3eeff] p-4">
-                <p className="font-semibold">📱 Par D17</p>
-                <p className="mt-1">Envoie <b>{plan.price} DT</b> au numéro</p>
+            <h2 className="font-title text-xl font-bold">💸 Paie {plan.price} DT par D17</h2>
+            <ol className="mt-5 space-y-4 text-sm">
+              <li className="rounded-2xl bg-[#e3eeff] p-4">
+                <p className="font-semibold">1. Ouvre ton application 📱 D17</p>
+              </li>
+              <li className="rounded-2xl bg-[#e3eeff] p-4">
+                <p className="font-semibold">2. Envoie <b>{plan.price} DT</b> au numéro</p>
                 <p className="mt-1 font-title text-2xl font-bold tracking-wider">{PAYMENT_INFO.d17}</p>
-              </div>
-              <div className="rounded-2xl bg-[#e3f8e8] p-4">
-                <p className="font-semibold">🏦 Par virement</p>
-                <p className="mt-1">Au nom de <b>{PAYMENT_INFO.ribName}</b></p>
-                <p className="mt-1 font-mono text-base font-bold">{PAYMENT_INFO.rib}</p>
-              </div>
-            </div>
-            <p className="mt-5 font-hand text-xl text-gray-600">Garde bien la capture ou le reçu 😉</p>
+                <p className="text-xs text-gray-600">au nom de {PAYMENT_INFO.d17Name}</p>
+              </li>
+              <li className="rounded-2xl bg-[#e3eeff] p-4">
+                <p className="font-semibold">3. Fais une capture d&apos;écran de la confirmation 📸</p>
+              </li>
+            </ol>
+            <p className="mt-5 font-hand text-xl text-gray-600">puis envoie la capture à droite 👉</p>
           </div>
 
           {/* send receipt */}
           <div className={card}>
-            <h2 className="font-title text-xl font-bold">🧾 Envoie ton reçu</h2>
+            <h2 className="font-title text-xl font-bold">🧾 Envoie ta capture</h2>
             <div className="mt-5">
               <PayForm
                 userId={user.id}

@@ -1,4 +1,4 @@
-// File: lib/plans.ts   (offers + payment details, used by several pages)
+// File: lib/plans.ts   (v2: offers + D17 details)
 
 // ✏️ Change prices / durations here
 export const PLANS = [
@@ -16,6 +16,5 @@ export function getPlan(id: string | undefined | null) {
 // ✏️ Put the real payment details here
 export const PAYMENT_INFO = {
   d17: "00 000 000", // D17 phone number
-  ribName: "Nom Prénom", // account holder
-  rib: "00 000 0000000000000 00", // RIB (20 digits)
+  d17Name: "Nom Prénom", // name shown on the D17 account
 };

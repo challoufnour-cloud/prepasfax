@@ -1,4 +1,4 @@
-// File: app/abonnement/page.tsx   (offers page v2: buttons go to /abonnement/payer)
+// File: app/abonnement/page.tsx   (offers page v3: D17 only)
 import NextLink from "next/link";
 import { PLANS } from "@/lib/plans";
 
@@ -79,7 +79,7 @@ export default function AbonnementPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               { n: 1, icon: "👆", t: "Choisis ton offre", d: "Clique sur « Je choisis » (connecte-toi si besoin)." },
-              { n: 2, icon: "💸", t: "Paie", d: "Par D17 ou virement bancaire, puis envoie la photo du reçu." },
+              { n: 2, icon: "💸", t: "Paie par D17", d: "Par D17, puis envoie la capture d'écran du paiement." },
               { n: 3, icon: "🎉", t: "C'est activé !", d: "On vérifie et ton compte passe Premium en moins de 24 h." },
             ].map((s) => (
               <div key={s.n} className="rounded-3xl border-2 border-dashed border-[#0b0f1e]/40 bg-white/80 p-6">
