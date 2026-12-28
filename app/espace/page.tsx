@@ -1,4 +1,4 @@
-// File: app/espace/page.tsx   (v4: pastel "cahier de prépa" dashboard)
+// File: app/espace/page.tsx   (v5: cahier dashboard + payment request status)
 import { Suspense } from "react";
 import NextLink from "next/link";
 import { redirect } from "next/navigation";
@@ -71,6 +71,15 @@ async function Dashboard() {
     .gte("ends_at", todayIso)
     .order("ends_at", { ascending: false });
   const activeSub = subs?.[0];
+
+  // latest payment request (to show "en attente" / "refusée")
+  const { data: lastReq } = await supabase
+    .from("payment_requests")
+    .select("status, plan, admin_note, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  const request = lastReq?.[0];
 
   const section = (profile?.section_code as string | null) ?? null;
   const year = (profile?.year as number | null) ?? 1;
@@ -153,6 +162,29 @@ async function Dashboard() {
             </div>
             <span className="font-hand text-2xl">Compléter →</span>
           </NextLink>
+        )}
+
+        {/* ===== payment request status ===== */}
+        {request?.status === "pending" && (
+          <div className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-[#0b0f1e] bg-[#fff3a3] p-5 shadow-[4px_4px_0_#0b0f1e]">
+            <span className="text-3xl">⏳</span>
+            <div>
+              <p className="font-semibold">Ta demande d&apos;abonnement est en cours de vérification</p>
+              <p className="text-sm text-gray-600">On vérifie ton reçu : ton compte passe Premium en moins de 24 h.</p>
+            </div>
+          </div>
+        )}
+        {request?.status === "rejected" && !activeSub && (
+          <div className="mt-6 flex items-center gap-4 rounded-3xl border-2 border-[#0b0f1e] bg-[#ffe1ea] p-5">
+            <span className="text-3xl">😕</span>
+            <div className="flex-1">
+              <p className="font-semibold">Ta dernière demande a été refusée</p>
+              {request.admin_note && <p className="text-sm text-gray-600">Raison : {request.admin_note}</p>}
+            </div>
+            <NextLink href="/abonnement" className="brutal rounded-full bg-white px-4 py-2 text-sm font-semibold">
+              Réessayer
+            </NextLink>
+          </div>
         )}
 
         {/* ===== GRID ===== */}
@@ -277,12 +309,16 @@ async function Dashboard() {
                   <p className="text-3xl">🚀</p>
                   <p className="mt-2 font-title text-xl font-bold">Passe Premium</p>
                   <p className="text-sm text-gray-600">Tous les cours, TD corrigés et sujets de concours.</p>
-                  <NextLink
-                    href="/abonnement"
-                    className="brutal mt-4 inline-block rounded-full bg-[#fff3a3] px-5 py-2.5 text-sm font-semibold"
-                  >
-                    Voir les offres ✨
-                  </NextLink>
+                  {request?.status === "pending" ? (
+                    <p className="mt-4 font-hand text-xl">⏳ demande en cours…</p>
+                  ) : (
+                    <NextLink
+                      href="/abonnement"
+                      className="brutal mt-4 inline-block rounded-full bg-[#fff3a3] px-5 py-2.5 text-sm font-semibold"
+                    >
+                      Voir les offres ✨
+                    </NextLink>
+                  )}
                 </>
               )}
             </div>
